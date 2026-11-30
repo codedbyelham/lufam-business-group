@@ -1,0 +1,58 @@
+:root {
+  /* Black architectural base: layered, never flat */
+  --color-black: #040504;
+  --color-bg: #070807;
+  --color-surface: #0c0e0d;
+  --color-surface-2: #121513;
+  --color-surface-3: #191d1b;
+  --color-line: rgba(236, 240, 236, 0.08);
+  --color-line-strong: rgba(236, 240, 236, 0.16);
+
+  /* Emerald, anchored on the logo green (#00984A) */
+  --color-brand: #00984a;
+  --color-green-950: #04130b;
+  --color-green-900: #082215;
+  --color-green-800: #0b3a22;
+  --color-green-700: #006a34;
+  --color-green-600: #00984a;
+  --color-green-500: #0db35b;
+  --color-green-400: #2fcf78;
+  --color-green-300: #8fe0b4;
+  --color-accent: var(--color-green-500);
+  --color-accent-soft: rgba(13, 179, 91, 0.12);
+
+  /* Text */
+  --color-text: #f3f4f0;
+  --color-text-muted: #a2a8a1;
+  --color-text-faint: #80867f; /* 5.3:1 on the page background (WCAG AA) */
+
+  /* Typography: Givonic only (Bold for headings, Regular for text) */
+  --font-display: 'Givonic', sans-serif;
+  --font-body: 'Givonic', sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700; /* reserved for when the licensed Givonic Bold is added; not used while only Regular exists */
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  --fs-2xl: clamp(1.9rem, 1.35rem + 1.8vw, 2.85rem);
+  --fs-3xl: clamp(2.6rem, 1.2rem + 4.4vw, 5.4rem);
+  --fs-mega: clamp(3.5rem, 1rem + 9vw, 10rem);
+
+  --tracking-wide: 0.14em;
+  --tracking-wider: 0.3em;
+
+  /* Layout */
+  --container: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --nav-height: 92px;
+  --radius: 4px;
+  --radius-lg: 10px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.6s;
+}

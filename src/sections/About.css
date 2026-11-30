@@ -1,0 +1,170 @@
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: clamp(36rem, 52vw, 48rem);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+/* Photograph cut on the diagonal of the logo stroke */
+.about__media {
+  position: relative;
+  z-index: 1;
+  min-height: 24rem;
+  margin-right: -6vw;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+
+.about__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.about__frame .reveal-wipe {
+  position: relative;
+}
+
+.about__frame img {
+  position: absolute;
+  inset: 0;
+}
+
+.about__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(4, 5, 4, 0.55) 0%, rgba(4, 5, 4, 0) 40%);
+  pointer-events: none;
+}
+
+.about__tag {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.25rem, 4vw, 3rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.35rem;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--fs-lg);
+  background: rgba(4, 5, 4, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 3px solid var(--color-green-500);
+}
+
+.about__tag small {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--color-green-400);
+}
+
+.about__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem) clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 8vw, 8rem);
+}
+
+.about__glow {
+  position: absolute;
+  right: -10%;
+  top: 10%;
+  width: 70%;
+  height: 80%;
+  background: radial-gradient(ellipse, rgba(0, 152, 74, 0.2), transparent 65%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* The official mark at architectural scale, bleeding off the edge */
+.about__mark {
+  position: absolute;
+  right: -4rem;
+  bottom: -9rem;
+  width: clamp(13rem, 21vw, 21rem);
+  height: auto;
+  opacity: 0.32;
+  pointer-events: none;
+  mask-image: linear-gradient(200deg, #000 15%, transparent 80%);
+  -webkit-mask-image: linear-gradient(200deg, #000 15%, transparent 80%);
+}
+
+.about__content {
+  position: relative;
+  max-width: 33rem;
+}
+
+.about__title {
+  margin: 1.25rem 0 1.6rem;
+  font-size: var(--fs-2xl);
+}
+
+.about__content p {
+  color: var(--color-text-muted);
+}
+
+.about__content p + p {
+  margin-top: 1rem;
+}
+
+.about__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.about__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-regular);
+}
+
+.about__list li::before {
+  content: '';
+  width: 0.3rem;
+  height: 0.9rem;
+  background: var(--color-green-500);
+  transform: skewX(-24deg);
+}
+
+.about__content .btn {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about__media {
+    min-height: 0;
+    margin-right: 0;
+    aspect-ratio: 16 / 11;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+  }
+
+  .about__panel {
+    padding: 3rem var(--gutter) 4.5rem;
+  }
+}
+
+.about__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  transition: color 0.3s var(--ease);
+}
+
+.about__list a:hover {
+  color: var(--color-green-300);
+}

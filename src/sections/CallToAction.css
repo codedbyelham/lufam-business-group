@@ -1,0 +1,113 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(100deg, var(--color-green-900) 0%, var(--color-green-950) 45%, var(--color-black) 75%);
+  border-block: 1px solid rgba(47, 207, 120, 0.2);
+}
+
+/* Photograph clipped on the logo's diagonal */
+.cta__media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: -1;
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+  background: transparent;
+}
+
+.cta__media img {
+  filter: grayscale(0.4) brightness(0.62) contrast(1.1);
+}
+
+.cta__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(4, 19, 11, 0.85) 0%, rgba(4, 19, 11, 0.1) 55%);
+}
+
+.cta:hover .cta__media img {
+  transform: scale(1.05);
+}
+
+/* Emerald blades following the photo edge */
+.cta__blade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(52% - 4rem);
+  width: 22%;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 152, 74, 0.5), rgba(0, 152, 74, 0.08));
+  clip-path: polygon(60% 0, 78% 0, 18% 100%, 0 100%);
+}
+
+.cta__blade--thin {
+  right: calc(52% - 6.5rem);
+  background: rgba(47, 207, 120, 0.85);
+  clip-path: polygon(77% 0, 78% 0, 1% 100%, 0 100%);
+}
+
+.cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.cta__content {
+  max-width: 40rem;
+}
+
+.cta__title {
+  margin: 1.1rem 0 1rem;
+  font-size: var(--fs-2xl);
+}
+
+.cta__content p {
+  color: rgba(243, 244, 240, 0.75);
+}
+
+.cta__btn {
+  flex-shrink: 0;
+  padding: 1.15rem 2rem;
+}
+
+@media (max-width: 760px) {
+  .cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta__media {
+    width: 100%;
+    clip-path: none;
+    opacity: 0.35;
+  }
+
+  .cta__blade {
+    display: none;
+  }
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.cta__phone {
+  font-weight: var(--weight-regular);
+  color: var(--color-text);
+  border-bottom: 1px solid rgba(47, 207, 120, 0.6);
+  transition: color 0.3s var(--ease);
+}
+
+.cta__phone:hover {
+  color: var(--color-green-300);
+}

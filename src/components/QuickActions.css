@@ -1,0 +1,48 @@
+/* ---------- Mobile sticky action bar ---------- */
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 0.6rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgba(4, 5, 4, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .mobile-bar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-weight: var(--weight-regular);
+  }
+
+  .mobile-bar__btn--quote {
+    background: var(--color-green-600);
+    color: #fff;
+  }
+
+  .mobile-bar__btn--call {
+    border: 1px solid rgba(47, 207, 120, 0.5);
+    color: var(--color-text);
+  }
+
+  /* Keep the last content clear of the bar */
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}

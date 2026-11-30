@@ -1,0 +1,55 @@
+/* Calm, single-weight band of the product categories beneath the hero */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.4rem, 2.4vw, 2rem);
+  background: var(--color-black);
+  border-bottom: 1px solid var(--color-line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__row {
+  list-style: none;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__row li {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 0.95rem + 1.4vw, 2.1rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: rgba(243, 244, 240, 0.72);
+}
+
+/* Small green diagonal separator: the angle of the logo's stroke */
+.marquee__slash {
+  display: inline-block;
+  width: 2px;
+  height: 0.75em;
+  margin-inline: 1.4em;
+  background: var(--color-green-500);
+  opacity: 0.85;
+  transform: skewX(-24deg);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

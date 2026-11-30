@@ -1,0 +1,172 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    height var(--duration) var(--ease);
+}
+
+.nav--scrolled {
+  height: 72px;
+  background: rgba(6, 7, 6, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: var(--color-line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+.nav__link {
+  position: relative;
+  padding-block: 0.5rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-regular);
+  color: rgba(242, 243, 239, 0.78);
+  transition: color 0.3s var(--ease);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-green-500);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--color-text);
+}
+
+.nav__link.is-active {
+  color: var(--color-green-400);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Header phone number (SRS FR-32) */
+.nav__phone {
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.nav__phone:hover {
+  color: var(--color-green-300);
+}
+
+.nav__phone-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  color: var(--color-green-400);
+  border: 1px solid rgba(47, 207, 120, 0.35);
+}
+
+.nav__cta--mobile,
+.nav__phone--mobile,
+.nav__toggle {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .nav__phone-text {
+    display: none;
+  }
+}
+
+.nav__toggle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 1080px) {
+  .nav__toggle {
+    display: grid;
+  }
+
+  .nav__links {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.6rem;
+    background: var(--color-black);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0.4s;
+  }
+
+  .nav--open .nav__links {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav__link {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    font-weight: var(--weight-regular);
+  }
+
+  .nav__cta--mobile {
+    display: inline-flex;
+    margin-top: 1rem;
+  }
+
+  .nav__phone--mobile {
+    display: inline-flex;
+  }
+
+  .nav__actions .nav__phone {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav__actions .nav__cta {
+    display: none;
+  }
+}
